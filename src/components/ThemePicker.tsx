@@ -7,7 +7,7 @@ const OPTIONS: SegmentOption<ThemeChoice>[] = [
   { value: 'dark', label: 'Dark', title: 'Dark mode' },
 ];
 
-export default function ThemePicker({ fullWidth }: { fullWidth?: boolean }) {
+export default function ThemePicker({ fullWidth, inMenu }: { fullWidth?: boolean; inMenu?: boolean }) {
   const [choice, setChoice] = useTheme();
   return (
     <SegmentedControl
@@ -17,6 +17,7 @@ export default function ThemePicker({ fullWidth }: { fullWidth?: boolean }) {
       onChange={setChoice}
       fullWidth={fullWidth}
       size="sm"
+      inMenu={inMenu}
     />
   );
 }

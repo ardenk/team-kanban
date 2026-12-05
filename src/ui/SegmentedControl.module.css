@@ -28,4 +28,4 @@
 .sm .segment { padding: var(--space-1) var(--space-2); font-size: var(--text-xs); line-height: var(--leading-xs); }
 
 .segment:hover { color: var(--color-text); }
-.segment[aria-pressed='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
+.segment[aria-pressed='true'], .segment[aria-checked='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }

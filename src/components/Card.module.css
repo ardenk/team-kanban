@@ -16,3 +16,18 @@
 .meta { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .assignee { display: flex; flex-direction: column; }
 .email { overflow-wrap: anywhere; }
+
+.card { position: relative; list-style: none; }
+
+/* The title is the card's focusable control: a button that looks like plain text. */
+.open {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: inherit;
+  border-radius: var(--radius-sm);
+}
+
+.actions { align-self: flex-start; }

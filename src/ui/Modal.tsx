@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { IconButton } from './IconButton';
 import { cx } from './cx';
 import styles from './Modal.module.css';
@@ -22,10 +23,35 @@ interface Props {
   footerDivider?: boolean;
 }
 
-const FOCUSABLE = 'input:not([disabled]):not([readonly]), select, textarea, button:not([disabled])';
+/** Fields we prefer to land on when the dialog opens. */
+const INITIAL_FOCUS = 'input:not([disabled]):not([readonly]), select, textarea, button:not([disabled])';
+/** Everything Tab can reach, for the focus trap. */
+const TABBABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+
+// While any modal is open the app root is inert (unreachable by keyboard, pointer and screen readers)
+// and the page can't scroll. Counted, so a modal swapping for another never leaves either stuck.
+let openModals = 0;
+let savedOverflow = '';
+
+function lockPage() {
+  if (openModals++ === 0) {
+    savedOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('root')?.setAttribute('inert', '');
+  }
+}
+
+function unlockPage() {
+  if (--openModals === 0) {
+    document.body.style.overflow = savedOverflow;
+    document.getElementById('root')?.removeAttribute('inert');
+  }
+}
 
 /**
- * The one modal shell. Escape and backdrop clicks close it; focus moves into it on open
+ * The one modal shell. Rendered in a portal on <body>, so the app behind it can be made inert.
+ * Tab stays inside the dialog; Escape and backdrop clicks close it; focus moves in on open
  * (to [data-autofocus] if present, else the first field) and returns to the trigger on close.
  */
 export function Modal({ title, onClose, children, footer, footerStart, size = 'md', role = 'dialog', describedBy, hideClose, footerDivider = true }: Props) {
@@ -38,21 +64,51 @@ export function Modal({ title, onClose, children, footer, footerStart, size = 'm
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const panel = panelRef.current;
-    const target =
-      panel?.querySelector<HTMLElement>('[data-autofocus]') ??
-      panel?.querySelector<HTMLElement>(`.${styles.body} :is(${FOCUSABLE})`) ??
-      panel?.querySelector<HTMLElement>(FOCUSABLE);
-    target?.focus();
+    if (!panel) return;
 
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onCloseRef.current();
+    lockPage();
+    const target =
+      panel.querySelector<HTMLElement>('[data-autofocus]') ??
+      panel.querySelector<HTMLElement>(`.${styles.body} :is(${INITIAL_FOCUS})`) ??
+      panel.querySelector<HTMLElement>(INITIAL_FOCUS) ??
+      panel;
+    target.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = [...panel.querySelectorAll<HTMLElement>(TABBABLE)].filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (items.length === 0) {
+        e.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!panel.contains(active) || active === panel) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
+      unlockPage(); // before restoring focus: an inert element can't take it
       if (previouslyFocused?.isConnected) previouslyFocused.focus();
     };
   }, []);
 
-  return (
+  return createPortal(
     <div className={styles.backdrop} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={panelRef}
@@ -61,6 +117,7 @@ export function Modal({ title, onClose, children, footer, footerStart, size = 'm
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={describedBy}
+        tabIndex={-1}
       >
         <div className={styles.header}>
           <h2 id={titleId} className={styles.title}>
@@ -76,6 +133,7 @@ export function Modal({ title, onClose, children, footer, footerStart, size = 'm
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

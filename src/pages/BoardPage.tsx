@@ -4,7 +4,7 @@ import { supabase } from '../supabase';
 import * as api from '../api';
 import { useTeam } from '../team';
 import { navigate, paths } from '../router';
-import { Button, ConfirmDialog, IconButton, Link, Text } from '../ui';
+import { Button, ConfirmDialog, IconButton, Link, Text, useAnnounce } from '../ui';
 import Column from '../components/Column';
 import CardModal from '../components/CardModal';
 import BoardFormModal from '../components/BoardFormModal';
@@ -34,6 +34,7 @@ export default function BoardPage({ boardId }: { boardId: string }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [modal, setModal] = useState<ModalState>(null);
+  const announce = useAnnounce();
 
   // Refresh the team list whenever the card form opens, so new teammates show up.
   useEffect(() => {
@@ -102,18 +103,26 @@ export default function BoardPage({ boardId }: { boardId: string }) {
     }
   }
 
-  function handleSave(draft: CardDraft) {
+  const columnLabel = (id: ColumnId) => COLUMNS.find((c) => c.id === id)?.label ?? id;
+
+  function handleSave(draft: CardDraft, column: ColumnId) {
     if (modal?.mode === 'edit') {
-      const id = modal.card.id;
+      const card = modal.card;
+      const moved = column !== card.column;
       mutate(
-        (prev) => prev.map((c) => (c.id === id ? { ...c, ...draft } : c)),
-        () => api.updateCard(id, draft),
+        (prev) =>
+          prev.map((c) => (c.id === card.id ? { ...c, ...draft, ...(moved && { column, sortAt: new Date().toISOString() }) } : c)),
+        async () => {
+          const saved = await api.updateCard(card.id, draft);
+          return moved ? api.moveCard(card.id, column) : saved;
+        },
       );
+      if (moved) announce(`Moved “${draft.title}” to ${columnLabel(column)}.`);
     } else {
       const id = crypto.randomUUID();
-      const column = modal?.mode === 'add' ? modal.column : 'backlog';
       const card: Card = { ...draft, id, column, sortAt: new Date().toISOString() };
       mutate((prev) => [...prev, card], () => api.createCard(id, draft, column, boardId));
+      announce(`Added “${draft.title}” to ${columnLabel(column)}.`);
     }
     setModal(null);
   }
@@ -129,13 +138,20 @@ export default function BoardPage({ boardId }: { boardId: string }) {
     mutate((prev) => prev.filter((c) => c.id !== id), () => api.deleteCard(id));
   }
 
+  // Used by drag-and-drop and by each card's "Move to…" menu.
+  function moveCardTo(card: Card, column: ColumnId) {
+    const current = cards.find((c) => c.id === card.id);
+    if (!current || current.column === column) return;
+    mutate(
+      (prev) => upsert(prev, { ...current, column, sortAt: new Date().toISOString() }),
+      () => api.moveCard(current.id, column),
+    );
+    announce(`Moved “${current.title}” to ${columnLabel(column)}.`);
+  }
+
   function handleDrop(cardId: string, column: ColumnId) {
     const card = cards.find((c) => c.id === cardId);
-    if (!card || card.column === column) return;
-    mutate(
-      (prev) => upsert(prev, { ...card, column, sortAt: new Date().toISOString() }),
-      () => api.moveCard(cardId, column),
-    );
+    if (card) moveCardTo(card, column);
   }
 
   async function handleDeleteBoard() {
@@ -216,6 +232,7 @@ export default function BoardPage({ boardId }: { boardId: string }) {
               findMember={findMember}
               onDropCard={handleDrop}
               onOpenCard={(card) => setModal({ mode: 'edit', card })}
+              onMoveCard={moveCardTo}
               onAddCard={(column) => setModal({ mode: 'add', column })}
             />
           ))}
@@ -227,7 +244,8 @@ export default function BoardPage({ boardId }: { boardId: string }) {
           // Remount when switching cards so the form starts from that card's values.
           key={modal.mode === 'edit' ? modal.card.id : 'new'}
           initial={modal.mode === 'edit' ? modal.card : undefined}
-          columnLabel={modal.mode === 'add' ? COLUMNS.find((c) => c.id === modal.column)?.label : undefined}
+          column={modal.mode === 'edit' ? modal.card.column : modal.column}
+          columnLabel={modal.mode === 'add' ? columnLabel(modal.column) : undefined}
           members={members}
           defaultAssignee={email}
           onSave={handleSave}

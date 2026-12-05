@@ -1,4 +1,4 @@
-import { useState, type DragEvent } from 'react';
+import { useId, useState, type DragEvent } from 'react';
 import type { Card as CardType, ColumnId, Member } from '../types';
 import { Badge, Button, EmptyState, Text, cx } from '../ui';
 import Card, { DRAG_MIME } from './Card';
@@ -11,12 +11,14 @@ interface Props {
   findMember: (email: string | null) => Member | null;
   onDropCard: (cardId: string, column: ColumnId) => void;
   onOpenCard: (card: CardType) => void;
+  onMoveCard: (card: CardType, column: ColumnId) => void;
   onAddCard: (column: ColumnId) => void;
 }
 
 /** Figma "Status Column". */
-export default function Column({ id, label, cards, findMember, onDropCard, onOpenCard, onAddCard }: Props) {
+export default function Column({ id, label, cards, findMember, onDropCard, onOpenCard, onMoveCard, onAddCard }: Props) {
   const [isOver, setIsOver] = useState(false);
+  const headingId = useId();
 
   function handleDragOver(e: DragEvent) {
     if (!e.dataTransfer.types.includes(DRAG_MIME)) return;
@@ -40,26 +42,29 @@ export default function Column({ id, label, cards, findMember, onDropCard, onOpe
   return (
     <section
       className={cx(styles.column, isOver && styles.over)}
-      aria-label={label}
+      aria-labelledby={headingId}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
       <div className={styles.header}>
-        <Text as="h2" variant="body-sm" weight="medium">
+        <Text as="h2" id={headingId} variant="body-sm" weight="medium">
           {label}
         </Text>
-        <Badge>{cards.length}</Badge>
+        <Badge>
+          {cards.length}
+          <span className="visually-hidden"> {cards.length === 1 ? 'card' : 'cards'}</span>
+        </Badge>
       </div>
 
       {cards.length === 0 ? (
-        <EmptyState>Drop a card here or add one below</EmptyState>
+        <EmptyState>No cards yet</EmptyState>
       ) : (
-        <div className={styles.cards}>
+        <ul className={styles.cards}>
           {cards.map((card) => (
-            <Card key={card.id} card={card} assignee={findMember(card.assignee)} onOpen={onOpenCard} />
+            <Card key={card.id} card={card} assignee={findMember(card.assignee)} onOpen={onOpenCard} onMove={onMoveCard} />
           ))}
-        </div>
+        </ul>
       )}
 
       <Button variant="link" size="sm" icon="plus" className={styles.add} onClick={() => onAddCard(id)}>

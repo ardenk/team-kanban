@@ -44,3 +44,4 @@
   font-weight: var(--weight-medium);
   color: var(--color-text-muted);
 }
+.item:focus-visible { background: var(--color-surface-hover); }

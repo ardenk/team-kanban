@@ -4,9 +4,12 @@ import '@fontsource-variable/inter';
 import './styles/tokens.css';
 import './styles/base.css';
 import App from './App';
+import { AnnouncerProvider } from './ui';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <AnnouncerProvider>
+      <App />
+    </AnnouncerProvider>
   </StrictMode>,
 );

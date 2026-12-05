@@ -41,7 +41,7 @@ export default function UserMenu({ me, onEditProfile, onOpenTeam, onSignOut }: P
       <MenuDivider />
       <MenuItem onSelect={onOpenTeam}>Team</MenuItem>
       <MenuSection label="Theme">
-        <ThemePicker fullWidth />
+        <ThemePicker fullWidth inMenu />
       </MenuSection>
       <MenuDivider />
       <MenuItem onSelect={onSignOut}>Sign out</MenuItem>
