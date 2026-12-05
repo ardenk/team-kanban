@@ -22,6 +22,7 @@ the sitemap are left out. `vercel.json` marks `/boards/*` as `noindex` and retur
 
 - `npm run dev` – start the dev server
 - `npm run build` – check colour contrast, type-check, build, then check the initial-load size budget
+- `npm test` – run the unit, component and regression tests once (Supabase is mocked; no `.env` needed). `npm run test:watch` re-runs on change
 - `npm run check:contrast` – WCAG contrast of the colour tokens
 - `npm run preview` – preview the production build
 

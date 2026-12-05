@@ -16,4 +16,6 @@ jobs:
       - run: npm ci
       # WCAG contrast of the colour tokens (also runs inside `npm run build`).
       - run: npm run check:contrast
+      # Unit, component and regression tests. Supabase is mocked, so no secrets or network are needed.
+      - run: npm test
       - run: npm run build
