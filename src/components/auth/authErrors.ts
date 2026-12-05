@@ -11,13 +11,10 @@ export function friendlyAuthError(error: AuthError): string {
       return 'That email and password don’t match.';
     case 'email_not_confirmed':
       return 'Confirm your email first. Check your inbox for the link.';
-    case 'otp_disabled':
-    case 'signup_disabled':
-      return 'There’s no account with that email yet. Use the Sign up tab first.';
     case 'user_already_exists':
       return 'An account with that email already exists. Sign in instead.';
     case 'weak_password':
-      return 'Choose a stronger password (at least 6 characters).';
+      return 'Choose a stronger password (at least 8 characters, and not one that has appeared in a data breach).';
     case 'same_password':
       return 'Choose a password different from your current one.';
     default:

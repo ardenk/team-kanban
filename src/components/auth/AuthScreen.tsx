@@ -51,8 +51,10 @@ export default function AuthScreen() {
         email,
         options: { shouldCreateUser: false, emailRedirectTo: redirectTo() },
       });
-      if (error) setError(friendlyAuthError(error));
-      else setNotice(`Check ${email} for a sign-in link.`);
+      // Same message whether or not an account exists, so this can't be used to probe emails.
+      const unknownAccount = error?.code === 'otp_disabled' || error?.code === 'signup_disabled';
+      if (error && !unknownAccount) setError(friendlyAuthError(error));
+      else setNotice(`If ${email} has an account, a sign-in link is on its way.`);
     } else if (view === 'signup') {
       const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo() } });
       if (error) setError(friendlyAuthError(error));
@@ -86,11 +88,11 @@ export default function AuthScreen() {
           </Field>
 
           {needsPassword && (
-            <Field label="Password" hint={view === 'signup' ? 'At least 6 characters.' : undefined}>
+            <Field label="Password" hint={view === 'signup' ? 'At least 8 characters.' : undefined}>
               <TextInput
                 type="password"
                 autoComplete={view === 'signup' ? 'new-password' : 'current-password'}
-                minLength={6}
+                minLength={view === 'signup' ? 8 : undefined}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required

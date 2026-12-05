@@ -28,11 +28,11 @@ export default function ResetPassword({ onDone }: { onDone: () => void }) {
   return (
     <AuthLayout subtitle="Choose a new password">
       <Stack as="form" onSubmit={handleSubmit}>
-        <Field label="New password" hint="At least 6 characters.">
-          <TextInput type="password" autoComplete="new-password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <Field label="New password" hint="At least 8 characters.">
+          <TextInput type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
         </Field>
         <Field label="Confirm new password">
-          <TextInput type="password" autoComplete="new-password" minLength={6} value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
+          <TextInput type="password" autoComplete="new-password" minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
         </Field>
         {error && (
           <Text variant="body-sm" tone="danger" role="alert">
