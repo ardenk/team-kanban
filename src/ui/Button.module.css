@@ -1,0 +1,48 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+.button:disabled { opacity: 0.6; cursor: default; }
+
+/* Sizes */
+.md { height: var(--control-h); padding: 0 var(--space-4); font-size: var(--text-md); line-height: var(--leading-md); letter-spacing: var(--tracking-md); }
+.sm { font-size: var(--text-sm); line-height: var(--leading-sm); letter-spacing: var(--tracking-sm); }
+.sm:not(.link):not(.brand-link):not(.danger-link) { height: 32px; padding: 0 var(--space-3); }
+
+/* Filled / bordered */
+.primary { background: var(--color-action); color: var(--color-on-action); }
+.primary:hover:not(:disabled) { background: var(--color-action-hover); }
+
+.danger { background: var(--color-danger); color: var(--color-on-danger); }
+.danger:hover:not(:disabled) { filter: brightness(0.92); }
+
+.secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.secondary:hover:not(:disabled) { background: var(--color-surface-hover); }
+
+.ghost { background: transparent; color: var(--color-text); }
+.ghost:hover:not(:disabled) { background: var(--color-surface-hover); }
+
+/* Text links: no box, natural height */
+.link, .brand-link, .danger-link {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+}
+.link { color: var(--color-text-muted); }
+.link:hover:not(:disabled) { color: var(--color-text); }
+.brand-link { color: var(--color-brand); font-weight: var(--weight-regular); }
+.brand-link:hover:not(:disabled) { color: var(--color-brand-hover); text-decoration: underline; }
+.danger-link { color: var(--color-danger); }
+.danger-link:hover:not(:disabled) { text-decoration: underline; }
+
+.fullWidth { width: 100%; }

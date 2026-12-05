@@ -1,0 +1,145 @@
+/*
+ * Flowboard design tokens.
+ *
+ * Source: Figma "FlowBoard Designs" (no Figma variables were defined, so these are
+ * derived from the values used in the screens). Dark values are derived to match.
+ *
+ * Layer 1, primitives: the raw palette. Don't use these in components.
+ * Layer 2, semantic tokens: what components use. Each is light-dark(<light>, <dark>);
+ * the browser picks a side from color-scheme (see the bottom of this file).
+ *
+ * This is the ONLY file in src/ that may contain raw color values.
+ */
+
+:root {
+  /* ---------- Primitives ---------- */
+  --gray-0: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-500: #717182;
+  --gray-950: #0a0a0a;
+
+  --gray-dark-950: #0d1117;
+  --gray-dark-900: #161b22;
+  --gray-dark-850: #1c2128;
+  --gray-dark-800: #262c36;
+  --gray-dark-400: #9198a1;
+  --gray-dark-100: #e6edf3;
+
+  --blue-700: #0369a1; /* brand */
+  --blue-800: #075985;
+  --blue-400: #38bdf8;
+  --blue-300: #7dd3fc;
+
+  --purple-600: #8a38f5; /* main actions */
+  --purple-700: #7424dc;
+  --purple-400: #a970ff;
+  --purple-300: #bd93ff;
+
+  --indigo-500: #6366f1; /* avatar */
+  --indigo-100: #e0e7ff; /* focused input fill */
+
+  --red-600: #d4183d;
+  --red-400: #ff6b81;
+
+  --black-a10: rgba(0, 0, 0, 0.1);
+  --black-a50: rgba(0, 0, 0, 0.5);
+  --black-a60: rgba(0, 0, 0, 0.6);
+  --white-a12: rgba(255, 255, 255, 0.12);
+  --indigo-a20: rgba(99, 102, 241, 0.2);
+
+  /* ---------- Semantic: color ---------- */
+  color-scheme: light dark;
+
+  --color-bg-app: light-dark(var(--gray-50), var(--gray-dark-950));
+  --color-bg-subtle: light-dark(var(--gray-100), var(--gray-dark-900));
+  --color-surface: light-dark(var(--gray-0), var(--gray-dark-850));
+  --color-surface-hover: light-dark(var(--gray-100), var(--gray-dark-800));
+  --color-border: light-dark(var(--black-a10), var(--white-a12));
+
+  --color-text: light-dark(var(--gray-950), var(--gray-dark-100));
+  --color-text-muted: light-dark(var(--gray-500), var(--gray-dark-400));
+
+  --color-brand: light-dark(var(--blue-700), var(--blue-400));
+  --color-brand-hover: light-dark(var(--blue-800), var(--blue-300));
+  --color-on-brand: var(--gray-0);
+  --color-brand-tile: var(--blue-700); /* logo tile stays brand blue in both themes */
+
+  --color-action: light-dark(var(--purple-600), var(--purple-400));
+  --color-action-hover: light-dark(var(--purple-700), var(--purple-300));
+  --color-on-action: light-dark(var(--gray-0), var(--gray-dark-950));
+
+  --color-danger: light-dark(var(--red-600), var(--red-400));
+  --color-on-danger: light-dark(var(--gray-0), var(--gray-dark-950));
+  --color-danger-subtle: light-dark(#fde8ec, #3a1d24);
+
+  --color-focus-fill: light-dark(var(--indigo-100), var(--indigo-a20));
+  --color-focus-ring: var(--color-brand);
+
+  --color-avatar: var(--indigo-500);
+  --color-on-avatar: var(--gray-0);
+
+  --color-overlay: light-dark(var(--black-a50), var(--black-a60));
+
+  --color-priority-high-bg: light-dark(#ffe3e3, #3a1d1f);
+  --color-priority-high-fg: light-dark(#c92a2a, #ff8787);
+  --color-priority-medium-bg: light-dark(#fff3bf, #3a3214);
+  --color-priority-medium-fg: light-dark(#946200, #ffd43b);
+  --color-priority-low-bg: light-dark(#d3f9d8, #16301d);
+  --color-priority-low-fg: light-dark(#2b8a3e, #69db7c);
+
+  --color-success: light-dark(#2b8a3e, #69db7c);
+
+  /* ---------- Typography ---------- */
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* size / line-height / letter-spacing, from Figma */
+  --text-xs: 12px;   --leading-xs: 16px;  --tracking-xs: 0;
+  --text-sm: 14px;   --leading-sm: 20px;  --tracking-sm: -0.15px;
+  --text-md: 16px;   --leading-md: 24px;  --tracking-md: -0.31px;
+  --text-lg: 18px;   --leading-lg: 28px;  --tracking-lg: -0.44px;
+  --text-xl: 24px;   --leading-xl: 32px;  --tracking-xl: 0.07px;
+  --leading-xl-loose: 36px;
+  --tracking-caps: 0.3px;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-sm: 0 1px 3px var(--black-a10), 0 1px 2px var(--black-a10);
+  --shadow-md: 0 10px 15px var(--black-a10), 0 4px 6px var(--black-a10);
+  --shadow-lg: 0 20px 25px var(--black-a10), 0 8px 10px var(--black-a10);
+
+  /* ---------- Sizing ---------- */
+  --control-h: 44px;
+  --input-h: 46px;
+  --navbar-h: 65px;
+  --column-min-w: 280px;
+  --modal-w: 512px;
+  --modal-w-sm: 448px;
+  --auth-card-w: 448px;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Explicit theme choice (set by src/theme.ts). With no data-theme, the OS/browser decides. */
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

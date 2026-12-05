@@ -1,0 +1,5 @@
+.link { color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
+.nav { color: var(--color-text); }
+.nav:hover { color: var(--color-brand); }
+.muted { color: var(--color-text-muted); }
+.muted:hover { color: var(--color-text); }

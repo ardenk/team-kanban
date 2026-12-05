@@ -1,0 +1,13 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-avatar);
+  color: var(--color-on-avatar);
+  font-weight: var(--weight-medium);
+}
+.sm { width: 24px; height: 24px; font-size: var(--text-xs); line-height: var(--leading-xs); letter-spacing: var(--tracking-xs); }
+.md { width: 32px; height: 32px; font-size: var(--text-sm); }
+.lg { width: 40px; height: 40px; font-size: var(--text-md); }

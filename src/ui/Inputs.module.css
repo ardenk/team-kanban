@@ -1,0 +1,38 @@
+/* Shared look for text inputs, textareas, selects and date pickers (Figma "Text Input"). */
+.control {
+  width: 100%;
+  min-height: var(--input-h);
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  line-height: var(--leading-md);
+  letter-spacing: var(--tracking-md);
+  transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+}
+.control::placeholder { color: var(--color-text-muted); opacity: 1; }
+
+/* Figma focus state: tinted fill. A brand border keeps it visible for keyboard users. */
+.control:focus { outline: none; background-color: var(--color-focus-fill); border-color: var(--color-focus-ring); }
+
+.control:disabled, .control:read-only:not(select) { color: var(--color-text-muted); }
+.control:read-only:not(select):focus { background-color: var(--color-surface); }
+.control[aria-invalid='true'] { border-color: var(--color-danger); }
+
+/* Select and date picker are 38-42px tall in Figma */
+.compact { min-height: 40px; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+
+.textarea { min-height: 80px; padding-top: var(--space-2); padding-bottom: var(--space-2); resize: vertical; }
+
+/* Custom chevron drawn with currentColor so it follows the theme */
+.select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}

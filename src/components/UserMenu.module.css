@@ -1,0 +1,17 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 3px 6px 3px 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+.trigger:hover, .trigger[aria-expanded='true'] { background: var(--color-surface-hover); }
+.chevron { font-size: var(--text-xs); line-height: 1; }
+
+.profile { gap: 10px; padding: var(--space-2); }
+.profileText { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.email { overflow-wrap: anywhere; }
+.hint { margin-top: 2px; font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--color-brand); }

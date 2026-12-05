@@ -1,0 +1,13 @@
+/* Visual size matches the icon; padding enlarges the hit area without shifting layout. */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  margin: calc(var(--space-1) * -1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+.iconButton:hover { color: var(--color-text); background: var(--color-surface-hover); }

@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules
+dist
+*.tsbuildinfo
+
+# Environment variables / secrets (keep only the template)
+.env
+.env.*
+!.env.example
+*.local
+
+# Supabase CLI local state
+.supabase
+supabase/.temp
+
+# Editor / OS / tooling
+.DS_Store
+.vercel
+.claude/
+*.log

@@ -1,0 +1,15 @@
+.display { font-size: var(--text-xl); line-height: var(--leading-xl); letter-spacing: var(--tracking-xl); font-weight: var(--weight-semibold); }
+.title { font-size: var(--text-xl); line-height: var(--leading-xl-loose); letter-spacing: var(--tracking-xl); font-weight: var(--weight-medium); }
+.heading { font-size: var(--text-lg); line-height: var(--leading-lg); letter-spacing: var(--tracking-lg); font-weight: var(--weight-medium); }
+.body { font-size: var(--text-md); line-height: var(--leading-md); letter-spacing: var(--tracking-md); }
+.body-sm { font-size: var(--text-sm); line-height: var(--leading-sm); letter-spacing: var(--tracking-sm); }
+.caption { font-size: var(--text-xs); line-height: var(--leading-xs); letter-spacing: var(--tracking-xs); }
+
+.default { color: var(--color-text); }
+.muted { color: var(--color-text-muted); }
+.danger { color: var(--color-danger); }
+.success { color: var(--color-success); }
+
+.regular { font-weight: var(--weight-regular); }
+.medium { font-weight: var(--weight-medium); }
+.semibold { font-weight: var(--weight-semibold); }
