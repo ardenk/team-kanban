@@ -11,6 +11,8 @@ import react from '@vitejs/plugin-react';
 function seo(): Plugin {
   let siteUrl = '';
   let supabaseOrigin = '';
+  // Not Disallow: /boards/ — crawlers must be able to fetch those pages to see their noindex header (vercel.json).
+  const robotsTxt = () => ['User-agent: *', 'Allow: /', ...(siteUrl ? ['', `Sitemap: ${siteUrl}/sitemap.xml`] : [])].join('\n') + '\n';
   return {
     name: 'flowboard-seo',
     configResolved(config) {
@@ -33,11 +35,16 @@ function seo(): Plugin {
       if (font) tags.push({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${font}`, crossorigin: '' }, injectTo: 'head' });
       return { html: out, tags };
     },
+    configureServer(server) {
+      // The dev server would otherwise answer /robots.txt with index.html (its SPA fallback).
+      server.middlewares.use((req, res, next) => {
+        if (req.url?.split('?')[0] !== '/robots.txt') return next();
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.end(robotsTxt());
+      });
+    },
     generateBundle() {
-      // Not Disallow: /boards/ — crawlers must be able to fetch those pages to see their noindex header (vercel.json).
-      const lines = ['User-agent: *', 'Allow: /'];
-      if (siteUrl) lines.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: lines.join('\n') + '\n' });
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt() });
       if (siteUrl) {
         this.emitFile({
           type: 'asset',
