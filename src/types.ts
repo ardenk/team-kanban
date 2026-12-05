@@ -13,7 +13,7 @@ export interface Card {
   description: string;
   assignee: string | null; // team member's email; null = unassigned
   priority: Priority;
-  dueDate: string; // YYYY-MM-DD
+  dueDate: string; // YYYY-MM-DD, or "" when no due date is set
   column: ColumnId;
   sortAt: string; // ISO timestamp; orders cards within a column
 }

@@ -7,7 +7,7 @@ export interface CardRow {
   description: string;
   assignee: string | null;
   priority: Priority;
-  due_date: string;
+  due_date: string | null;
   column_id: ColumnId;
   sort_at: string;
 }
@@ -21,7 +21,7 @@ export function fromRow(row: CardRow): Card {
     description: row.description ?? '',
     assignee: row.assignee,
     priority: row.priority,
-    dueDate: row.due_date,
+    dueDate: row.due_date ?? '',
     column: row.column_id,
     sortAt: row.sort_at,
   };
@@ -33,7 +33,7 @@ function draftToRow(draft: CardDraft) {
     description: draft.description,
     assignee: draft.assignee,
     priority: draft.priority,
-    due_date: draft.dueDate,
+    due_date: draft.dueDate || null,
   };
 }
 

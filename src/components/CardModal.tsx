@@ -81,8 +81,8 @@ export default function CardModal({ initial, columnLabel, members, defaultAssign
               ))}
             </Select>
           </Field>
-          <Field label="Due date" labelStyle="caps">
-            <DateInput value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />
+          <Field label="Due date (optional)" labelStyle="caps">
+            <DateInput value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
           </Field>
         </div>
         <Field label="Assignee" labelStyle="caps">

@@ -18,7 +18,7 @@ interface Props {
 }
 
 function formatDate(iso: string): string {
-  if (!iso) return 'No due date';
+  if (!iso) return '';
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
@@ -53,7 +53,7 @@ export default function Card({ card, assignee, onOpen }: Props) {
       <div className={styles.meta}>
         <Badge tone={PRIORITY_TONE[card.priority]}>{card.priority}</Badge>
         <Text as="span" variant="caption" tone="muted">
-          Due {formatDate(card.dueDate)}
+          {card.dueDate ? `Due ${formatDate(card.dueDate)}` : 'No due date'}
         </Text>
       </div>
       <div className={styles.assignee}>
