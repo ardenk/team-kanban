@@ -28,7 +28,7 @@ export default function CardModal({ initial, columnLabel, members, defaultAssign
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    onSave({ title: title.trim(), description: description.trim(), assignee, priority, dueDate });
+    onSave({ title: title.trim(), description: description.trim(), assignee: assignee || null, priority, dueDate });
   }
 
   return (
@@ -85,11 +85,9 @@ export default function CardModal({ initial, columnLabel, members, defaultAssign
             <DateInput value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
           </Field>
         </div>
-        <Field label="Assignee" labelStyle="caps">
-          <Select value={assignee} onChange={(e) => setAssignee(e.target.value)} required>
-            <option value="" disabled>
-              Choose a team member…
-            </option>
+        <Field label="Assignee (optional)" labelStyle="caps">
+          <Select value={assignee} onChange={(e) => setAssignee(e.target.value)}>
+            <option value="">Unassigned</option>
             {members.map((m) => (
               <option key={m.email} value={m.email}>
                 {memberLabel(m)}

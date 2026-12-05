@@ -18,7 +18,7 @@ export interface Card {
   sortAt: string; // ISO timestamp; orders cards within a column
 }
 
-export type CardDraft = Pick<Card, 'title' | 'description' | 'priority' | 'dueDate'> & { assignee: string };
+export type CardDraft = Pick<Card, 'title' | 'description' | 'priority' | 'dueDate'> & { assignee: string | null };
 
 export interface Member {
   email: string;
