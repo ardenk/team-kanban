@@ -1,6 +1,6 @@
 // Flowboard design system. Tokens live in src/styles/tokens.css.
 export { Icon, type IconName } from './Icon';
-export { Button, type ButtonProps, type ButtonVariant } from './Button';
+export { Button, ButtonLink, type ButtonProps, type ButtonVariant } from './Button';
 export { IconButton } from './IconButton';
 export { Field, useField } from './Field';
 export { TextInput, TextArea, Select, DateInput } from './Inputs';

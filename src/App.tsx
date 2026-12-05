@@ -6,6 +6,7 @@ import { Button, Stack, Text } from './ui';
 import AuthLayout from './components/auth/AuthLayout';
 import AuthScreen from './components/auth/AuthScreen';
 import ResetPassword from './components/auth/ResetPassword';
+import LandingPage from './pages/LandingPage';
 import { TeamProvider } from './team';
 import { useRoute, navigate, paths } from './router';
 // The signed-in app loads on demand, so the sign-in screen doesn't pay for boards, cards and dialogs.
@@ -46,14 +47,20 @@ export default function App() {
   const route = useRoute();
   const signOut = () => supabase.auth.signOut();
 
-  // Unknown URLs go to the boards list.
+  // Unknown URLs go to the boards list; so do /signin and /signup once you're signed in.
   useEffect(() => {
-    if (route.name === 'not-found') navigate(paths.boards(), { replace: true });
-  }, [route.name]);
+    if (route.name === 'not-found' || (session && (route.name === 'signin' || route.name === 'signup'))) {
+      navigate(paths.boards(), { replace: true });
+    }
+  }, [route.name, session]);
 
   if (recovering && session) return <ResetPassword onDone={() => setRecovering(false)} />;
   if (session === undefined) return <AuthLayout subtitle="Loading…" />;
-  if (!session || !email) return <AuthScreen />;
+  if (!session || !email) {
+    // "/" is the public landing page. Everything else (sign-in, sign-up, a deep link to a board) goes to the form.
+    if (route.name === 'boards') return <LandingPage />;
+    return <AuthScreen initialView={route.name === 'signup' ? 'signup' : 'password'} />;
+  }
   if (membership === 'checking') return <AuthLayout subtitle="Loading your board…" />;
 
   if (membership !== 'member') {

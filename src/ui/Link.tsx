@@ -9,13 +9,17 @@ interface Props extends AnchorHTMLAttributes<HTMLAnchorElement> {
   tone?: 'inherit' | 'nav' | 'muted';
 }
 
-/** In-app link: real <a href> (so open-in-new-tab works), navigates without a page reload. */
-export function Link({ href, tone = 'inherit', className, onClick, ...rest }: Props) {
-  function handleClick(e: MouseEvent<HTMLAnchorElement>) {
+/** Click handler for in-app anchors: plain left-clicks navigate without a reload; modified clicks keep the browser's behaviour. */
+export function spaClick(href: string, onClick?: (e: MouseEvent<HTMLAnchorElement>) => void) {
+  return (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navigate(href);
-  }
-  return <a href={href} className={cx(styles.link, styles[tone], className)} onClick={handleClick} {...rest} />;
+  };
+}
+
+/** In-app link: real <a href> (so open-in-new-tab works), navigates without a page reload. */
+export function Link({ href, tone = 'inherit', className, onClick, ...rest }: Props) {
+  return <a href={href} className={cx(styles.link, styles[tone], className)} onClick={spaClick(href, onClick)} {...rest} />;
 }

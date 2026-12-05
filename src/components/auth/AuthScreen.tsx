@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { supabase } from '../../supabase';
-import { Button, ErrorMessage, Field, SegmentedControl, Stack, Text, TextInput, type SegmentOption } from '../../ui';
+import { Button, ErrorMessage, Field, Link, SegmentedControl, Stack, Text, TextInput, type SegmentOption } from '../../ui';
+import { paths } from '../../router';
+import { usePageTitle } from '../../usePageTitle';
 import { friendlyAuthError } from './authErrors';
 import AuthLayout from './AuthLayout';
 
@@ -22,8 +24,8 @@ const SUBTITLES: Record<View, string> = {
 
 const redirectTo = () => window.location.origin;
 
-export default function AuthScreen() {
-  const [view, setView] = useState<View>('password');
+export default function AuthScreen({ initialView = 'password' }: { initialView?: Tab }) {
+  const [view, setView] = useState<View>(initialView);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -66,6 +68,8 @@ export default function AuthScreen() {
     }
     setBusy(false);
   }
+
+  usePageTitle(`${view === 'signup' ? 'Sign up' : view === 'forgot' ? 'Reset password' : 'Sign in'} – Flowboard`);
 
   const needsPassword = view === 'password' || view === 'signup';
   const submitLabel = { password: 'Sign in', magic: 'Send magic link', signup: 'Sign up', forgot: 'Send reset link' }[view];
@@ -125,6 +129,11 @@ export default function AuthScreen() {
             </Button>
           )}
         </Stack>
+        <div style={{ textAlign: 'center' }}>
+          <Link href={paths.boards()} tone="muted">
+            ← Back to home
+          </Link>
+        </div>
       </Stack>
     </AuthLayout>
   );
