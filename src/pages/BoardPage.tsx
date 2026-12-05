@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { COLUMNS, type Board, type Card, type CardDraft, type ColumnId } from '../types';
 import { supabase } from '../supabase';
 import * as api from '../api';
@@ -6,8 +6,8 @@ import { useTeam } from '../team';
 import { navigate, paths } from '../router';
 import { Button, ConfirmDialog, IconButton, Link, Text, useAnnounce } from '../ui';
 import Column from '../components/Column';
-import CardModal from '../components/CardModal';
-import BoardFormModal from '../components/BoardFormModal';
+const CardModal = lazy(() => import('../components/CardModal'));
+const BoardFormModal = lazy(() => import('../components/BoardFormModal'));
 import styles from './BoardPage.module.css';
 
 // Exactly one modal can be open at a time: switching modes replaces the current one.
@@ -241,6 +241,7 @@ export default function BoardPage({ boardId }: { boardId: string }) {
         </div>
       )}
 
+      <Suspense fallback={null}>
       {(modal?.mode === 'add' || modal?.mode === 'edit') && (
         <CardModal
           // Remount when switching cards so the form starts from that card's values.
@@ -286,6 +287,7 @@ export default function BoardPage({ boardId }: { boardId: string }) {
           onCancel={() => setModal(null)}
         />
       )}
+      </Suspense>
     </>
   );
 }

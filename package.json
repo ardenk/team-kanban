@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "build": "node scripts/check-contrast.mjs && tsc -b && vite build",
+    "build": "node scripts/check-contrast.mjs && tsc -b && vite build && node scripts/check-bundle-size.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

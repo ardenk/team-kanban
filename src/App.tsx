@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { isTeamMember } from './api';
@@ -8,9 +8,10 @@ import AuthScreen from './components/auth/AuthScreen';
 import ResetPassword from './components/auth/ResetPassword';
 import { TeamProvider } from './team';
 import { useRoute, navigate, paths } from './router';
-import AppShell from './components/AppShell';
-import BoardsPage from './pages/BoardsPage';
-import BoardPage from './pages/BoardPage';
+// The signed-in app loads on demand, so the sign-in screen doesn't pay for boards, cards and dialogs.
+const AppShell = lazy(() => import('./components/AppShell'));
+const BoardsPage = lazy(() => import('./pages/BoardsPage'));
+const BoardPage = lazy(() => import('./pages/BoardPage'));
 
 type Membership = 'checking' | 'member' | 'not-member' | 'error';
 
@@ -74,9 +75,11 @@ export default function App() {
 
   return (
     <TeamProvider email={email}>
-      <AppShell onSignOut={signOut}>
-        {route.name === 'board' ? <BoardPage key={route.id} boardId={route.id} /> : <BoardsPage />}
-      </AppShell>
+      <Suspense fallback={<AuthLayout subtitle="Loading your board…" />}>
+        <AppShell onSignOut={signOut}>
+          {route.name === 'board' ? <BoardPage key={route.id} boardId={route.id} /> : <BoardsPage />}
+        </AppShell>
+      </Suspense>
     </TeamProvider>
   );
 }

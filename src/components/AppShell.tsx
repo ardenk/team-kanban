@@ -1,9 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { Suspense, lazy, useState, type ReactNode } from 'react';
 import * as api from '../api';
 import { useTeam } from '../team';
 import AppHeader from './AppHeader';
-import TeamModal from './TeamModal';
-import ProfileModal from './ProfileModal';
+const TeamModal = lazy(() => import('./TeamModal'));
+const ProfileModal = lazy(() => import('./ProfileModal'));
 import styles from './AppShell.module.css';
 
 /** Signed-in layout: top navbar + page content, plus the account popups (Team, Profile). */
@@ -20,6 +20,8 @@ export default function AppShell({ onSignOut, children }: { onSignOut: () => voi
         onSignOut={onSignOut}
       />
       <main className={styles.main}>{children}</main>
+
+      <Suspense fallback={null}>
 
       {modal === 'profile' && (
         <ProfileModal
@@ -44,6 +46,7 @@ export default function AppShell({ onSignOut, children }: { onSignOut: () => voi
           onClose={() => setModal(null)}
         />
       )}
+      </Suspense>
     </div>
   );
 }

@@ -11,10 +11,18 @@ A team kanban board built with React, TypeScript, Vite and Supabase.
 
 Never commit `.env` or any Supabase secret/service-role key.
 
+## SEO and sharing
+
+`index.html` carries the title, description, Open Graph/Twitter tags and icons. At build time
+`vite.config.ts` fills the absolute URLs (canonical, `og:url`, `og:image`) from `VITE_SITE_URL`, or from
+Vercel's production domain, and writes `robots.txt` and `sitemap.xml`. If no site URL is known those tags and
+the sitemap are left out. `vercel.json` marks `/boards/*` as `noindex` and returns a real 404 for unknown paths.
+
 ## Scripts
 
 - `npm run dev` – start the dev server
-- `npm run build` – type-check and build
+- `npm run build` – check colour contrast, type-check, build, then check the initial-load size budget
+- `npm run check:contrast` – WCAG contrast of the colour tokens
 - `npm run preview` – preview the production build
 
 ## License

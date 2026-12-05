@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { supabase } from '../supabase';
 import * as api from '../api';
 import type { Board } from '../types';
 import { navigate, paths } from '../router';
 import { Button, EmptyState, ErrorMessage, Link, Text } from '../ui';
-import BoardFormModal from '../components/BoardFormModal';
+const BoardFormModal = lazy(() => import('../components/BoardFormModal'));
 import styles from './BoardsPage.module.css';
 
 function formatDate(iso: string) {
@@ -74,6 +74,7 @@ export default function BoardsPage() {
         </ul>
       )}
 
+      <Suspense fallback={null}>
       {creating && (
         <BoardFormModal
           onSubmit={async (name) => {
@@ -84,6 +85,7 @@ export default function BoardsPage() {
           onClose={() => setCreating(false)}
         />
       )}
+      </Suspense>
     </div>
   );
 }
