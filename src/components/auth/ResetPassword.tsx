@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { supabase } from '../../supabase';
-import { Button, Field, Stack, Text, TextInput } from '../../ui';
+import { Button, ErrorMessage, Field, Stack, TextInput } from '../../ui';
 import { friendlyAuthError } from './authErrors';
 import AuthLayout from './AuthLayout';
 
@@ -35,9 +35,7 @@ export default function ResetPassword({ onDone }: { onDone: () => void }) {
           <TextInput type="password" autoComplete="new-password" minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
         </Field>
         {error && (
-          <Text variant="body-sm" tone="danger" role="alert">
-            {error}
-          </Text>
+          <ErrorMessage>{error}</ErrorMessage>
         )}
         <Button variant="primary" type="submit" fullWidth loading={busy}>
           {busy ? 'Saving…' : 'Save new password'}

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { supabase } from '../../supabase';
-import { Button, Field, SegmentedControl, Stack, Text, TextInput, type SegmentOption } from '../../ui';
+import { Button, ErrorMessage, Field, SegmentedControl, Stack, Text, TextInput, type SegmentOption } from '../../ui';
 import { friendlyAuthError } from './authErrors';
 import AuthLayout from './AuthLayout';
 
@@ -107,9 +107,7 @@ export default function AuthScreen() {
           )}
 
           {error && (
-            <Text variant="body-sm" tone="danger" role="alert">
-              {error}
-            </Text>
+            <ErrorMessage>{error}</ErrorMessage>
           )}
           {notice && (
             <Text variant="body-sm" tone="success" role="status">

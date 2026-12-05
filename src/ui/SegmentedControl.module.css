@@ -2,6 +2,7 @@
   display: inline-flex;
   gap: var(--space-1);
   padding: var(--space-1);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-md);
   background: var(--color-bg-subtle);
 }
@@ -13,7 +14,8 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: none;
+  /* Transparent until selected, so the selected segment has a 3:1 edge and not only a fill change. */
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text-muted);
@@ -28,4 +30,4 @@
 .sm .segment { padding: var(--space-1) var(--space-2); font-size: var(--text-xs); line-height: var(--leading-xs); }
 
 .segment:hover { color: var(--color-text); }
-.segment[aria-pressed='true'], .segment[aria-checked='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); }
+.segment[aria-pressed='true'], .segment[aria-checked='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-sm); border-color: var(--color-border-control); }

@@ -44,7 +44,7 @@ export function Field({ label, labelStyle = 'default', hint, error, className, c
         )}
         {error && (
           <p id={errorId} className={styles.error}>
-            {error}
+            <strong>Error:</strong> {error}
           </p>
         )}
       </div>

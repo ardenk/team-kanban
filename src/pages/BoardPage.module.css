@@ -5,7 +5,7 @@
   gap: var(--space-4);
   flex-wrap: wrap;
   padding: var(--space-4) var(--space-6);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 .crumbs { display: flex; align-items: center; gap: var(--space-3); min-width: 0; flex-wrap: wrap; }
 .title { overflow-wrap: anywhere; }

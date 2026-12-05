@@ -17,3 +17,4 @@ export { Stack } from './Stack';
 export { Link } from './Link';
 export { ConfirmDialog } from './ConfirmDialog';
 export { AnnouncerProvider, useAnnounce } from './Announcer';
+export { ErrorMessage } from './ErrorMessage';

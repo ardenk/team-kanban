@@ -16,14 +16,16 @@
   --gray-0: #ffffff;
   --gray-50: #f9fafb;
   --gray-100: #f3f4f6;
-  --gray-500: #717182;
+  --gray-400: #80858f; /* control borders (3:1 on every surface) */
+  --gray-600: #656577; /* muted text */
   --gray-950: #0a0a0a;
 
   --gray-dark-950: #0d1117;
   --gray-dark-900: #161b22;
   --gray-dark-850: #1c2128;
   --gray-dark-800: #262c36;
-  --gray-dark-400: #9198a1;
+  --gray-dark-500: #727a85; /* control borders */
+  --gray-dark-400: #9aa1ab;
   --gray-dark-100: #e6edf3;
 
   --blue-700: #0369a1; /* brand */
@@ -36,11 +38,13 @@
   --purple-400: #a970ff;
   --purple-300: #bd93ff;
 
-  --indigo-500: #6366f1; /* avatar */
+  --indigo-600: #4f46e5; /* avatar */
   --indigo-100: #e0e7ff; /* focused input fill */
 
-  --red-600: #d4183d;
+  --red-600: #c4122f;
   --red-400: #ff6b81;
+
+  --green-700: #1f6f31;
 
   --black-a10: rgba(0, 0, 0, 0.1);
   --black-a50: rgba(0, 0, 0, 0.5);
@@ -55,10 +59,15 @@
   --color-bg-subtle: light-dark(var(--gray-100), var(--gray-dark-900));
   --color-surface: light-dark(var(--gray-0), var(--gray-dark-850));
   --color-surface-hover: light-dark(var(--gray-100), var(--gray-dark-800));
+  /* Two border tokens. Subtle: decorative dividers and panel edges, where the content is identifiable
+     without the line. Control: the edge of anything you interact with (inputs, buttons, cards, tiles,
+     menus, selected segments). Must stay >= 3:1 against every surface (WCAG 1.4.11). */
   --color-border: light-dark(var(--black-a10), var(--white-a12));
+  --color-border-subtle: var(--color-border);
+  --color-border-control: light-dark(var(--gray-400), var(--gray-dark-500));
 
   --color-text: light-dark(var(--gray-950), var(--gray-dark-100));
-  --color-text-muted: light-dark(var(--gray-500), var(--gray-dark-400));
+  --color-text-muted: light-dark(var(--gray-600), var(--gray-dark-400));
 
   --color-brand: light-dark(var(--blue-700), var(--blue-400));
   --color-brand-hover: light-dark(var(--blue-800), var(--blue-300));
@@ -76,7 +85,7 @@
   --color-focus-fill: light-dark(var(--indigo-100), var(--indigo-a20));
   --color-focus-ring: var(--color-brand);
 
-  --color-avatar: var(--indigo-500);
+  --color-avatar: var(--indigo-600);
   --color-on-avatar: var(--gray-0);
 
   --color-overlay: light-dark(var(--black-a50), var(--black-a60));
@@ -86,9 +95,9 @@
   --color-priority-medium-bg: light-dark(#fff3bf, #3a3214);
   --color-priority-medium-fg: light-dark(#946200, #ffd43b);
   --color-priority-low-bg: light-dark(#d3f9d8, #16301d);
-  --color-priority-low-fg: light-dark(#2b8a3e, #69db7c);
+  --color-priority-low-fg: light-dark(var(--green-700), #69db7c);
 
-  --color-success: light-dark(#2b8a3e, #69db7c);
+  --color-success: light-dark(var(--green-700), #69db7c);
 
   /* ---------- Typography ---------- */
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;

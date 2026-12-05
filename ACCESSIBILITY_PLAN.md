@@ -10,7 +10,7 @@ reader yet; that is Phase 6.
 |---|---|---|
 | 1 | Keyboard-operable cards (C1, C3, M5) | Done (`49724fd`) |
 | 2 | Dialog and menu behaviour (C2, S3) | Done (`49724fd`) |
-| 3 | Colour and contrast tokens (S1, S2, S6, M1) | Planned |
+| 3 | Colour and contrast tokens (S1, S2, S6, M1) | Done |
 | 4 | Announcements, titles, focus on navigation (S4, M3, M4, M8) | Planned |
 | 5 | Targets and user preferences (S5, M2, M6, M7, M9) | Planned |
 | 6 | Verification and regression guards | Planned |

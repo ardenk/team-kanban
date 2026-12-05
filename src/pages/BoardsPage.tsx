@@ -3,7 +3,7 @@ import { supabase } from '../supabase';
 import * as api from '../api';
 import type { Board } from '../types';
 import { navigate, paths } from '../router';
-import { Button, EmptyState, Link, Text } from '../ui';
+import { Button, EmptyState, ErrorMessage, Link, Text } from '../ui';
 import BoardFormModal from '../components/BoardFormModal';
 import styles from './BoardsPage.module.css';
 
@@ -48,9 +48,7 @@ export default function BoardsPage() {
       </div>
 
       {error && (
-        <Text variant="body-sm" tone="danger" role="alert">
-          {error}
-        </Text>
+        <ErrorMessage>{error}</ErrorMessage>
       )}
 
       {boards === null ? (

@@ -214,7 +214,9 @@ export default function BoardPage({ boardId }: { boardId: string }) {
 
       {error && (
         <div className={styles.banner} role="alert">
-          <span>{error}</span>
+          <span>
+            <strong>Error:</strong> {error}
+          </span>
           <IconButton icon="close" label="Dismiss" size={16} onClick={() => setError(null)} />
         </div>
       )}
